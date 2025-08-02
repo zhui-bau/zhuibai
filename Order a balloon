@@ -1,0 +1,155 @@
+<！doctype html>
+<html>
+<head>
+<title>简单点击游戏</title>
+<style>
+正文{
+字体系列：Arial，sans-serif；
+文本对齐：居中；
+背景色：#f0f0f0；
+页边距：0；
+填料：20px；
+        }
+#game-container{
+最大宽度：600px；
+页边距：0自动；
+背景色：白色；
+填料：20px；
+边界半径：10px；
+box-shadow:0010px rgba(0,0,0,0.1);
+        }
+#target{
+宽度：100px；
+高度：100px；
+背景色：#ff5252；
+边界半径：50%；
+margin:30px auto；
+光标：指针；
+显示：柔性；
+对齐项：居中；
+对齐-内容：居中；
+颜色：白色；
+字体粗细：粗体；
+用户选择：无；
+过渡：变换0.1s；
+        }
+#目标：活动{
+变换：比例(0.95)；
+        }
+#评分显示{
+font-size:24px；
+页边距：20px0；
+        }
+#timer{
+font-size:20px；
+颜色：#666；
+        }
+按钮{
+背景色：#4CAF50；
+边框：无；
+颜色：白色；
+填料：10px20px；
+文本对齐：居中；
+文字修饰：无；
+显示：内联块；
+字体大小：16px；
+余量：10px2px；
+光标：指针；
+边界半径：5px；
+        }
+#high-score{
+字体大小：18px；
+颜色：#333；
+margin-top:20px；
+        }
+</style>
+</head>
+<body>
+<div id="游戏容器">
+<h1>点击得分游戏</h1>
+<p>在30秒内尽可能多地点击红色圆圈！</p>
+<div id="score-display">得分：0</div>
+<div id="timer">剩余时间：30秒</div>
+<div id="target">点击我！</div>
+<button id="start-btn">开始游戏</button>
+<div id="high-score">最高分：0</div>
+</div>
+
+<脚本>
+常量目标=document.getElementById('target')；
+Const scoreDisplay=document.getElementById('score-display')；
+Const timerDisplay=document.getElementById('timer')；
+ConstartBtn=document.getElementById('start-btn')；
+Const highScoreDisplay=document.getElementById('high-score')；
+        
+设得分=0；
+让timeLeft=30；
+让gameInterval；
+让timerInterval；
+让IsPlaying=false；
+让highscore=localStorage.getItem('highscore')||0；
+        
+highScoreDisplay.textContent='最高分：${highscore}'；
+        
+target.addEventListener('click'，()=>{
+if(！IsPlaying)返回；
+            
+分数++；
+scoreDisplay.textContent='得分：${score}'；
+            
+// 随机移动目标
+Const container=document.getElementById('game-container')；
+Const Maxx=container.clientWidth-target.clientWidth；
+Const maxY=container.clientHeight-target.clientHeight；
+            
+Const randomX=Math.floor(Math.random()*Maxx)；
+常数randomy=Math.floor(Math.random()*maxY)；
+            
+target.style.position='relative'；
+target.style.left='${randomX}px'；
+target.style.top='${randomy}px'；
+            
+// 随机颜色
+const randomColor='rgb(${Math.floor(Math.random()*256)}，${Math.floor(Math.random()*256)}，${Math.floor(Math.random()*256)})'；
+target.style.backgroundColor=randomColor；
+        });
+        
+startBtn.addEventListener('click'，StartGame)；
+        
+函数StartGame(){
+if(IsPlaying)返回；
+            
+IsPlaying=true；
+得分=0；
+timeLeft=30；
+scoreDisplay.textContent='得分：${score}'；
+timerDisplay.textContent='剩余时间：${timeLeft}秒‘；
+startBtn.disabled=true；
+            
+timerInterval=setInterval(()=>{
+timeLeft--；
+timerDisplay.textContent='剩余时间：${timeLeft}秒‘；
+                
+if(timeLeft<=0){
+endgame()；
+                }
+}, 1000);
+        }
+        
+函数endgame(){
+clearInterval(timerInterval)；
+IsPlaying=false；
+startBtn.disabled=false；
+            
+if(得分>高分){
+highscore=分数；
+localStorage.setItem('highscore'，highscore)；
+highScoreDisplay.textContent='最高分：${highscore}'；
+alert('游戏结束！新纪录：${score}分！‘)；
+}else{
+alert('游戏结束！你的得分：${score}分‘)；
+            }
+        }
+</script>
+</body>
+</html>
